@@ -1,0 +1,34 @@
+---
+import Faq from '../components/Faq.astro';
+import Bento from '../components/home/Bento.astro';
+import Demo from '../components/home/Demo.astro';
+import Finale from '../components/home/Finale.astro';
+import Hero from '../components/home/Hero.astro';
+import Privacy from '../components/home/Privacy.astro';
+import Statement from '../components/home/Statement.astro';
+import Story from '../components/home/Story.astro';
+import Yours from '../components/home/Yours.astro';
+import Plans from '../components/Plans.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { faq } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Tally: a private money tracker that stays on your phone" description="Track spending, income, debts and savings. No account, no ads, no analytics. Your data stays on your phone.">
+  <Hero />
+  <Statement />
+  <Story />
+  <Demo />
+  <Bento />
+  <Yours />
+  <Privacy />
+  <section id="pricing" class="wrap scroll-mt-16 py-24">
+    <SectionHead kicker="Pricing" title="Free, with more if you want it." lead="Pro is the same on every paid plan." />
+    <Plans />
+  </section>
+  <section class="wrap py-24">
+    <SectionHead title="Questions." />
+    <Faq items={faq} />
+  </section>
+  <Finale />
+</Base>

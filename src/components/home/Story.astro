@@ -1,0 +1,76 @@
+---
+import Icon from '../Icon.astro';
+import Phone from '../Phone.astro';
+import SectionHead from '../SectionHead.astro';
+import type { IconName } from '../../data/icons';
+
+const steps: { screen: string; icon: IconName; tab: string; title: string; body: string }[] = [
+  { screen: 'home', icon: 'home', tab: 'Home', title: 'The month, in one look.', body: 'What you earned, what you spent and what is left, by day, week or month. Pro adds the whole year.' },
+  { screen: 'add', icon: 'plus', tab: 'Add', title: 'Logged in seconds.', body: 'The keypad is ready as you arrive. Type the amount, tap a category, save. Spending, income, debts and savings all start here.' },
+  { screen: 'stats', icon: 'pie', tab: 'Stats', title: 'See where it goes.', body: 'Spending split by category, biggest first, so the surprises show themselves.' },
+  { screen: 'calendar', icon: 'calendar', tab: 'Calendar', title: 'Every day has a shade.', body: 'Heavier days show darker and pay days get a dot. Tap any day to see what happened.' },
+  { screen: 'wallet', icon: 'wallet', tab: 'Wallet', title: 'Goals and debts, settled.', body: 'Watch savings goals fill, and keep track of what you owe and what you are owed, with due dates.' },
+];
+---
+
+<section id="features" class="scroll-mt-16 py-20">
+  <div class="wrap">
+    <SectionHead kicker="Features" title="Everything money, one quiet app." lead="These are the real screens, with sample figures." />
+
+    <div class="story" data-story>
+      <ol class="story-steps">
+        {steps.map((s, i) => (
+          <li class:list={['story-step', i === 0 && 'active']} data-step={i}>
+            <div data-reveal>
+              <span class="story-icon"><Icon name={s.icon} /></span>
+              <h3 class="mt-5 font-display text-3xl font-bold text-ink sm:text-4xl">{s.title}</h3>
+              <p class="mt-4 max-w-md text-lg text-soft">{s.body}</p>
+            </div>
+            <div class="story-inline" data-reveal><Phone screens={[s.screen]} /></div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="story-pin">
+        <div class="story-view">
+          <div class="story-turn">
+            <Phone screens={steps.map((s) => s.screen)} data-story-phone />
+          </div>
+          <div class="story-tabs" aria-label="App screens">
+            {steps.map((s, i) => (
+              <button type="button" data-go={i} aria-current={i === 0 ? 'true' : 'false'}>{s.tab}</button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const story = document.querySelector<HTMLElement>('[data-story]')!;
+  const steps = [...story.querySelectorAll<HTMLElement>('.story-step')];
+  const screens = [...story.querySelectorAll<HTMLElement>('[data-story-phone] img[data-screen]')];
+  const tabs = [...story.querySelectorAll<HTMLElement>('[data-go]')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const show = (index: number) => {
+    steps.forEach((el, i) => el.classList.toggle('active', i === index));
+    screens.forEach((el, i) => el.classList.toggle('on', i === index));
+    tabs.forEach((el, i) => el.setAttribute('aria-current', String(i === index)));
+    story.style.setProperty('--step', String(index));
+  };
+
+  // The step crossing the middle of the window is the one shown.
+  const middle = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) if (e.isIntersecting) show(Number((e.target as HTMLElement).dataset.step));
+    },
+    { rootMargin: '-50% 0px -50% 0px' },
+  );
+  steps.forEach((el) => middle.observe(el));
+
+  tabs.forEach((tab, i) =>
+    tab.addEventListener('click', () => steps[i].scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' })),
+  );
+</script>

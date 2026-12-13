@@ -1,0 +1,16 @@
+---
+import { url } from '../../data/site';
+const strokes = ['M39,37V71', 'M49,37V71', 'M59,37V71', 'M69,37V71', 'M31,65L77,43'];
+---
+
+<section class="wrap py-32 text-center" data-reveal>
+  <svg class="count" viewBox="24 30 60 48" aria-hidden="true">
+    {strokes.map((d, i) => <path d={d} style={`--t:${i * 240}ms`} />)}
+  </svg>
+  <h2 class="display">Start counting.</h2>
+  <p class="mt-5 text-lg text-soft">Tally is coming soon to Google Play.</p>
+  <div class="mt-8 flex flex-wrap justify-center gap-3">
+    <a class="btn btn-primary" href="#try">Try it now</a>
+    <a class="btn btn-ghost" href={url('pricing/')}>See pricing</a>
+  </div>
+</section>

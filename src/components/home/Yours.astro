@@ -1,0 +1,18 @@
+---
+import Appearance from '../Appearance.astro';
+import Phone from '../Phone.astro';
+---
+
+<section class="wrap split py-28">
+  <div data-reveal>
+    <p class="kicker">Make it yours</p>
+    <h2 class="headline">Your colour.<br />Your light.</h2>
+    <p class="mt-4 text-lg text-soft">Try it here: the screens and this whole page change with you. Showing <b class="text-accent-text" data-accent-name>Violet</b>.</p>
+    <Appearance group="page" class="picker" />
+    <p class="mt-4 text-[13px] text-muted">In the app, light and dark are free and accent colours come with Pro.</p>
+  </div>
+  <div class="turn">
+    <Phone screens={['wallet']} class="turn-back" />
+    <Phone screens={['stats']} class="turn-front" />
+  </div>
+</section>

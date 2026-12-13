@@ -1,0 +1,38 @@
+---
+import { url } from '../../data/site';
+const zeros = ['accounts', 'servers', 'ads', 'trackers'];
+---
+
+<section class="wrap py-28">
+  <div class="mx-auto max-w-2xl text-center" data-reveal>
+    <p class="kicker">Private by design</p>
+    <h2 class="headline">Your money is nobody else’s business.</h2>
+  </div>
+
+  <ul class="mt-16 grid grid-cols-2 gap-4 lg:grid-cols-4">
+    {zeros.map((thing, i) => (
+      <li data-reveal style={`--delay:${i * 90}ms`}>
+        <div class="card spot text-center">
+          <span class="zero">0</span>
+          <span class="mt-1 block font-medium text-soft">{thing}</span>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <div class="split mt-20">
+    <div class="layers" aria-hidden="true">
+      <div class="stack">
+        <div class="layer low">Your phone</div>
+        <div class="layer">Your records</div>
+        <div class="layer app">Tally</div>
+      </div>
+    </div>
+    <ul class="points" data-reveal>
+      <li><b>Open it and start</b>There is nothing to sign up for.</li>
+      <li><b>Stays on your phone</b>What you enter is stored there, not sent to us.</li>
+      <li><b>Nothing watching</b>No analytics and no advertising code in the app.</li>
+      <li class="plain">The one thing that goes online is Google Play’s billing, for buying or restoring Pro. <a href={url('privacy/')}>Read the privacy policy</a>.</li>
+    </ul>
+  </div>
+</section>

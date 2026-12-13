@@ -1,0 +1,20 @@
+---
+import { plans, priceNote, url } from '../data/site';
+---
+
+<div class="plans">
+  {plans.map((plan, i) => (
+    <div id={plan.id} class="scroll-mt-24">
+      <div class="h-full" data-reveal style={`--delay:${i * 70}ms`}>
+        <article class:list={['card spot flex h-full flex-col gap-2.5', plan.tag && 'best']} data-tilt="7">
+          {plan.tag && <span class="tag">{plan.tag}</span>}
+          <h3 class="font-display text-xl font-bold text-ink">{plan.name}</h3>
+          <p class="price">{plan.price} <small>{plan.per}</small></p>
+          {plan.lines.map((line) => <p class="text-[15px] text-soft">{line}</p>)}
+          <a class:list={['btn mt-auto', plan.tag ? 'btn-primary' : 'btn-ghost']} href={url(`pricing/#${plan.id}`)}>{plan.action}</a>
+        </article>
+      </div>
+    </div>
+  ))}
+</div>
+<p class="mx-auto mt-8 max-w-2xl text-center text-sm text-muted">{priceNote}</p>

@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { url } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+}
+const { title, description, current } = Astro.props;
+const social = new URL(url('assets/img/social.png'), Astro.site).href;
+const screens = url('assets/img/screens/');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={social} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('assets/img/apple-touch-icon.png')} />
+    <script is:inline define:vars={{ screens }}>
+      // Runs before the page is drawn, so it never flashes the wrong theme.
+      (() => {
+        const root = document.documentElement;
+        const themes = ['system', 'light', 'dark'];
+        const accents = ['violet', 'blue', 'teal', 'pink', 'orange', 'graphite'];
+        const light = matchMedia('(prefers-color-scheme: light)');
+
+        // Storage can be blocked; the page works without it.
+        const read = (key) => {
+          try { return localStorage.getItem(key); } catch { return null; }
+        };
+        const write = (key, value) => {
+          try { localStorage.setItem(key, value); } catch {}
+        };
+
+        // ?theme= and ?accent= let a link open the page a certain way.
+        const query = new URLSearchParams(location.search);
+        const pick = (name, allowed) =>
+          [query.get(name), read(`tally-${name}`)].find((v) => allowed.includes(v)) ?? allowed[0];
+
+        let theme = pick('theme', themes);
+        let accent = pick('accent', accents);
+        const resolved = () => (theme === 'system' ? (light.matches ? 'light' : 'dark') : theme);
+
+        const src = (screen) => `${screens}${screen}-${resolved()}-${accent}.webp`;
+
+        const apply = () => {
+          root.dataset.theme = resolved();
+          root.dataset.accent = accent;
+          for (const img of document.querySelectorAll('img[data-screen]')) {
+            const next = src(img.dataset.screen);
+            if (img.getAttribute('src') !== next) img.src = next;
+          }
+          for (const input of document.querySelectorAll('[data-theme-choice]')) input.checked = input.value === theme;
+          for (const input of document.querySelectorAll('[data-accent-choice]')) input.checked = input.value === accent;
+          for (const el of document.querySelectorAll('[data-accent-name]')) el.textContent = accent[0].toUpperCase() + accent.slice(1);
+        };
+
+        window.Tally = {
+          src,
+          apply,
+          set(name, value) {
+            if (name === 'theme') theme = value;
+            else accent = value;
+            write(`tally-${name}`, value);
+          },
+        };
+
+        root.classList.add('js');
+        light.addEventListener('change', apply);
+        apply();
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="glows" aria-hidden="true"><span></span><span></span></div>
+    <Header current={current} />
+    <main id="main"><slot /></main>
+    <Footer />
+    <!-- The page is parsed: point the screenshots at the chosen theme. -->
+    <script is:inline>window.Tally.apply();</script>
+    <script>
+      import '../scripts/appearance';
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

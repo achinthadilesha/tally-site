@@ -1,0 +1,14 @@
+---
+import { EMAIL, STUDIO, url, YEAR } from '../data/site';
+import Mark from './Mark.astro';
+---
+
+<footer class="border-t border-line py-12 text-sm text-muted">
+  <div class="wrap flex flex-wrap items-center gap-x-7 gap-y-3">
+    <span class="mr-auto flex items-center gap-2.5"><Mark class="size-6" />&copy; {YEAR} {STUDIO}</span>
+    <a class="foot-link" href={url('pricing/')}>Pricing</a>
+    <a class="foot-link" href={url('privacy/')}>Privacy</a>
+    <a class="foot-link" href={url('terms/')}>Terms</a>
+    <a class="foot-link" href={`mailto:${EMAIL}`}>Support</a>
+  </div>
+</footer>

@@ -1,0 +1,14 @@
+---
+import Mark from '../components/Mark.astro';
+import { url } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found · Tally" description="This page does not exist.">
+  <section class="wrap py-32 text-center">
+    <Mark class="mx-auto size-20" />
+    <h1 class="display mt-8">Lost count.</h1>
+    <p class="mt-4 text-lg text-soft">This page does not exist.</p>
+    <a class="btn btn-primary mt-8" href={url()}>Back to Tally</a>
+  </section>
+</Base>

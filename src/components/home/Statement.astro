@@ -1,0 +1,14 @@
+---
+const text = 'No account to create. No server holding your numbers. No ads watching what you buy. Just your money, on your phone, where only you can see it.';
+const words = text.split(' ');
+---
+
+<section class="wrap py-28 sm:py-40">
+  <p class="statement">
+    {words.map((word, i) => (
+      <Fragment>
+        <span style={`--i:${i}`}>{word}</span>{' '}
+      </Fragment>
+    ))}
+  </p>
+</section>

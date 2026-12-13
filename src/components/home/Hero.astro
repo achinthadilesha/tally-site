@@ -1,0 +1,51 @@
+---
+import { url } from '../../data/site';
+import Mark from '../Mark.astro';
+import Phone from '../Phone.astro';
+
+const headline = ['Know', 'where', 'your', 'money', 'goes.'];
+---
+
+<section class="hero" data-tilt-area>
+  <div class="wrap pt-10 text-center sm:pt-12">
+    <p class="rise mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-faint px-4 py-1.5 text-sm font-medium text-soft" style="--i:0">
+      <span class="pulse-dot"></span>Coming soon to Google Play
+    </p>
+    <h1 class="display mx-auto max-w-4xl">
+      {headline.map((word, i) => (
+        <Fragment>
+          <span class:list={['rise inline-block', word === 'money' && 'ink-accent']} style={`--i:${i + 1}`}>{word}</span>{' '}
+        </Fragment>
+      ))}
+    </h1>
+    <p class="rise mx-auto mt-6 max-w-xl text-lg text-soft sm:text-xl" style="--i:6">
+      Spending, income, debts and savings, kept entirely on your phone. No account, no ads, no analytics.
+    </p>
+    <div class="rise mt-8 flex flex-wrap justify-center gap-3" style="--i:7">
+      <a class="btn btn-primary" href="#try">Try it in your browser</a>
+      <a class="btn btn-ghost" href={url('pricing/')}>See pricing</a>
+    </div>
+    <p class="rise mt-4 text-[13px] text-muted" style="--i:8">Free to use. Pro from $2.99 a month. An iPhone version comes later.</p>
+  </div>
+
+  <div class="hero-stage">
+    <div class="hero-scroll">
+    <div class="hero-rig" data-tilt="10" data-loops>
+      <div class="hero-side left"><Phone screens={['stats']} eager /></div>
+      <div class="hero-side right"><Phone screens={['calendar']} eager /></div>
+      <div class="hero-main"><Phone screens={['home']} eager /></div>
+
+      <div class="chip one" aria-hidden="true"><i>↓</i><span>Salary<b class="text-income">+Rs 285,000</b></span></div>
+      <div class="chip two" aria-hidden="true"><i>↑</i><span>Groceries<b class="text-expense">−Rs 6,420</b></span></div>
+      <div class="chip three" aria-hidden="true"><i>◎</i><span>Laptop goal<b class="text-saving">40% there</b></span></div>
+      <div class="coin-place" aria-hidden="true">
+        <div class="coin">
+          {Array.from({ length: 8 }, (_, i) => <span style={`--i:${i}`} />)}
+          <Mark class="front" />
+          <Mark class="back" />
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>

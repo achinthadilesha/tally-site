@@ -1,0 +1,49 @@
+---
+import { url } from '../data/site';
+import Appearance from './Appearance.astro';
+import Mark from './Mark.astro';
+
+const { current = '' } = Astro.props;
+const links = [
+  { label: 'Features', href: url('#features') },
+  { label: 'Try it', href: url('#try') },
+  { label: 'Pricing', href: url('pricing/'), id: 'pricing' },
+  { label: 'Privacy', href: url('privacy/'), id: 'privacy' },
+  { label: 'Terms', href: url('terms/'), id: 'terms' },
+];
+---
+
+<header class="site-header">
+  <div class="wrap flex h-16 items-center gap-2">
+    <a href={url()} class="mr-auto flex items-center gap-2.5 font-display text-xl font-bold text-ink no-underline">
+      <Mark class="size-8" />Tally
+    </a>
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
+      {links.map((l) => (
+        <a href={l.href} class="nav-link" aria-current={l.id === current ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <button type="button" class="menu-button" popovertarget="menu">
+      <i class="size-4 rounded-full bg-linear-145 from-start to-end" aria-hidden="true"></i>
+      <span class="hidden md:inline">Appearance</span>
+      <span class="md:hidden">Menu</span>
+    </button>
+  </div>
+</header>
+
+<div id="menu" popover class="menu">
+  <nav class="mb-3 flex flex-col border-b border-line pb-2 md:hidden" aria-label="Pages">
+    {links.map((l) => (
+      <a href={l.href} class="nav-link" aria-current={l.id === current ? 'page' : undefined}>{l.label}</a>
+    ))}
+  </nav>
+  <Appearance group="menu" />
+</div>
+
+<script>
+  // A link to a section of this page should also close the menu.
+  const menu = document.getElementById('menu')!;
+  menu.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a')) menu.hidePopover();
+  });
+</script>

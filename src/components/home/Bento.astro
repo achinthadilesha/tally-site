@@ -1,0 +1,170 @@
+---
+import Icon from '../Icon.astro';
+import SectionHead from '../SectionHead.astro';
+
+// A sample month: how much was spent each day, and the days money came in.
+const spend = [2, 0, 6, 3, 1, 9, 4, 0, 2, 5, 1, 7, 3, 0, 4, 2, 8, 1, 0, 3, 6, 2, 5, 0, 1, 4, 9, 2, 3, 0, 5];
+const paid = [1, 15];
+---
+
+<section class="wrap py-24">
+  <SectionHead kicker="And more" title="Small things, done well." lead="Play with them." />
+
+  <div class="bento">
+    <div class="span-3" data-reveal>
+      <article class="card spot h-full">
+        <h3 class="card-title">A calendar of your money</h3>
+        <p class="card-text">Point at a day.</p>
+        <div class="month" data-month>
+          {spend.map((level, i) => (
+            <button
+              type="button"
+              style={`--h:${level * 8}%;--t:${i * 12}ms`}
+              class:list={{ paid: paid.includes(i + 1) }}
+              data-day={i + 1}
+              data-spent={level * 850}
+              aria-label={`December ${i + 1}: Rs ${(level * 850).toLocaleString('en-US')} spent${paid.includes(i + 1) ? ', money in' : ''}`}
+            >
+              {i + 1}
+            </button>
+          ))}
+        </div>
+        <p class="readout" data-month-readout>17 December · Rs 6,800 spent</p>
+      </article>
+    </div>
+
+    <div class="span-3" data-reveal style="--delay:80ms">
+      <article class="card spot h-full" data-budget>
+        <h3 class="card-title">Budgets that speak up <span class="pro">Pro</span></h3>
+        <p class="card-text">Drag to set a limit for food. Rs 18,400 is already spent.</p>
+        <div class="mt-10">
+          <div class="flex items-baseline justify-between">
+            <span class="font-display text-3xl font-bold text-ink" data-budget-limit>Rs 25,000</span>
+            <span class="font-semibold" data-budget-left>Rs 6,600 left</span>
+          </div>
+          <div class="meter mt-4"><i data-budget-fill style="width:74%"></i></div>
+          <input class="range mt-6" type="range" min="10000" max="40000" step="500" value="25000" aria-label="Monthly food budget" />
+        </div>
+      </article>
+    </div>
+
+    <div class="span-2" data-reveal>
+      <article class="card spot h-full" data-goal>
+        <h3 class="card-title">Savings goals</h3>
+        <div class="goal-ring mt-6">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="15.9155" class="track" />
+            <circle cx="20" cy="20" r="15.9155" class="fill" pathLength="100" data-goal-ring />
+          </svg>
+          <b data-goal-percent>40%</b>
+        </div>
+        <p class="card-text text-center">Laptop · <span data-goal-saved>Rs 100,000</span> of Rs 250,000</p>
+        <button type="button" class="btn btn-ghost mt-4 w-full" data-goal-add>Add Rs 25,000</button>
+      </article>
+    </div>
+
+    <div class="span-2" data-reveal style="--delay:80ms">
+      <article class="card spot h-full" data-lock>
+        <h3 class="card-title">App lock <span class="pro">Pro</span></h3>
+        <div class="vault mt-6">
+          <p class="vault-figure">Rs 248,210</p>
+          <svg class="lock" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="shackle" d="M8 11V7.5a4 4 0 0 1 8 0V11" />
+            <rect x="5" y="11" width="14" height="10" rx="3" />
+            <path d="M12 15v2" />
+          </svg>
+        </div>
+        <p class="card-text text-center">Open with fingerprint, face or passcode.</p>
+        <button type="button" class="btn btn-ghost mt-4 w-full" data-lock-toggle aria-pressed="false">Lock it</button>
+      </article>
+    </div>
+
+    <div class="span-2" data-reveal style="--delay:160ms">
+      <article class="card spot h-full">
+        <h3 class="card-title">Debts, both ways</h3>
+        <div class="mt-8 grid gap-6">
+          <div class="debt">
+            <p><span>You owe · Bike loan</span><b class="text-debt">Rs 45,000</b></p>
+            <div class="meter"><i style="--to:55%; background: var(--debt)"></i></div>
+          </div>
+          <div class="debt">
+            <p><span>Owed to you · Sam</span><b class="text-income">Rs 8,500</b></p>
+            <div class="meter"><i style="--to:30%; background: var(--income)"></i></div>
+          </div>
+        </div>
+        <p class="card-text mt-6">Due dates and reminders keep them from slipping.</p>
+      </article>
+    </div>
+
+    <div class="span-3" data-reveal>
+      <article class="card spot h-full" data-loops>
+        <h3 class="card-title">Recurring entries <span class="pro">Pro</span></h3>
+        <p class="card-text">Set rent or salary once, and it enters itself.</p>
+        <ul class="repeats">
+          <li><span class="spin-slow"><Icon name="repeat" size={18} /></span>Salary<em>Monthly</em><b class="text-income">+Rs 285,000</b></li>
+          <li><span class="spin-slow"><Icon name="repeat" size={18} /></span>Rent<em>Monthly</em><b class="text-expense">−Rs 40,000</b></li>
+          <li><span class="spin-slow"><Icon name="repeat" size={18} /></span>Gym<em>Weekly</em><b class="text-expense">−Rs 1,200</b></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="span-3" data-reveal style="--delay:80ms">
+      <article class="card spot h-full" data-loops>
+        <h3 class="card-title">Yours to take with you</h3>
+        <p class="card-text">Export a backup and import it on another phone, free. Pro adds CSV for spreadsheets.</p>
+        <div class="files" aria-hidden="true">
+          <span class="file"><Icon name="download" />tally-backup.json</span>
+          <span class="file"><Icon name="download" />entries.csv</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  const q = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const rs = (n: number) => `Rs ${n.toLocaleString('en-US')}`;
+
+  // Calendar
+  const month = q('[data-month]');
+  const read = (e: Event) => {
+    const day = (e.target as Element).closest<HTMLElement>('[data-day]');
+    if (!day) return;
+    const income = day.classList.contains('paid') ? ' · money in' : '';
+    q('[data-month-readout]').textContent = `${day.dataset.day} December · ${rs(Number(day.dataset.spent))} spent${income}`;
+  };
+  for (const type of ['pointerover', 'focusin', 'click']) month.addEventListener(type, read);
+
+  // Budget
+  const range = q<HTMLInputElement>('[data-budget] input');
+  range.addEventListener('input', () => {
+    const limit = Number(range.value);
+    const spent = 18400;
+    const over = spent > limit;
+    q('[data-budget-limit]').textContent = rs(limit);
+    q('[data-budget-left]').textContent = over ? `${rs(spent - limit)} over` : `${rs(limit - spent)} left`;
+    q('[data-budget]').classList.toggle('over', over);
+    q('[data-budget-fill]').style.width = `${Math.min(100, (spent / limit) * 100)}%`;
+  });
+
+  // Goal
+  let saved = 100000;
+  const add = q<HTMLButtonElement>('[data-goal-add]');
+  add.addEventListener('click', () => {
+    saved = saved >= 250000 ? 100000 : saved + 25000;
+    const percent = Math.round((saved / 250000) * 100);
+    q('[data-goal-saved]').textContent = rs(saved);
+    q('[data-goal-percent]').textContent = `${percent}%`;
+    q<SVGElement>('[data-goal-ring]').style.strokeDasharray = `${percent} 100`;
+    q('[data-goal]').classList.toggle('reached', percent >= 100);
+    add.textContent = percent >= 100 ? 'Start again' : 'Add Rs 25,000';
+  });
+
+  // Lock
+  const toggle = q('[data-lock-toggle]');
+  toggle.addEventListener('click', () => {
+    const locked = q('[data-lock]').classList.toggle('locked');
+    toggle.setAttribute('aria-pressed', String(locked));
+    toggle.textContent = locked ? 'Unlock' : 'Lock it';
+  });
+</script>

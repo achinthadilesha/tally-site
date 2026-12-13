@@ -1,0 +1,35 @@
+---
+/** A phone with real thickness, showing one screen or a stack of them. */
+import { url } from '../data/site';
+
+interface Props {
+  screens: string[];
+  alts?: string[];
+  class?: string;
+  eager?: boolean;
+  [key: `data-${string}`]: unknown;
+}
+const { screens, alts = [], class: cls, eager = false, ...rest } = Astro.props;
+const names: Record<string, string> = { home: 'Home', add: 'New entry', stats: 'Stats', calendar: 'Calendar', wallet: 'Wallet' };
+---
+
+<div class:list={['phone', cls]} {...rest}>
+  {Array.from({ length: 4 }, (_, i) => <span class="edge" style={`--i:${i + 1}`} />)}
+  <div class="face">
+    <div class="screens">
+      {screens.map((screen, i) => (
+        <img
+          data-screen={screen}
+          class:list={{ on: i === 0 }}
+          alt={alts[i] ?? `Tally’s ${names[screen]} screen`}
+          width="780"
+          height="1688"
+          loading={eager && i === 0 ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      ))}
+      <noscript><img class="on" src={url(`assets/img/screens/${screens[0]}-dark-violet.webp`)} alt={alts[0] ?? ''} /></noscript>
+    </div>
+  </div>
+  <span class="glare"></span>
+</div>

@@ -1,0 +1,32 @@
+---
+/** Theme and accent choices. [group] keeps two copies on a page from sharing radio buttons. */
+import { accents } from '../data/site';
+const { group, class: cls } = Astro.props;
+const themes = ['system', 'light', 'dark'];
+---
+
+<div class:list={['appearance', cls]}>
+  <fieldset>
+    <legend>Theme</legend>
+    <div class="segments">
+      {themes.map((t) => (
+        <label>
+          <input type="radio" name={`theme-${group}`} data-theme-choice value={t} />
+          <span class="capitalize">{t}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <fieldset class="mt-4">
+    <legend>Accent colour</legend>
+    <div class="swatches">
+      {accents.map((a) => (
+        <label>
+          <input type="radio" name={`accent-${group}`} data-accent-choice value={a} />
+          <i class={`swatch-${a}`} />
+          <span class="sr-only capitalize">{a}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+</div>
