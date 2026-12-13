@@ -9,6 +9,8 @@ The product, pricing, privacy and terms pages for the Tally app, served by GitHu
 | Privacy | https://achinthadilesha.github.io/tally-site/privacy/ |
 | Terms | https://achinthadilesha.github.io/tally-site/terms/ |
 
+Published by Dilesha Studio. Support: achinthadev97@gmail.com.
+
 Plain HTML, CSS and JavaScript with no build step and nothing loaded from other sites.
 `?theme=light|dark` and `?accent=violet|blue|teal|pink|orange|graphite` open a page a certain way.
 
